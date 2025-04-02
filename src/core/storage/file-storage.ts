@@ -1,38 +1,25 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import path from "node:path";
+import { IStorage } from "./storage.js";
 
-export class FileStorage {
-  protected prefix: string = "default";
-
+export class FileStorage implements IStorage {
   constructor(protected location: string) {}
-
-  setPrefix(prefix: string) {
-    this.prefix = prefix;
-
-    this.mkDirpath(this.getUserLocation());
-  }
 
   retriveRecord<T>(key: string) {
     return <T>(
-      JSON.parse(
-        readFileSync(`${this.getUserLocation()}/${key}.json`).toString(),
-      )
+      JSON.parse(readFileSync(`${this.location}/${key}.json`).toString())
     );
   }
 
   storeRecord<T>(key: string, record: T) {
-    const fileName = `${this.getUserLocation()}/${key}.json`;
+    const fileName = `${this.location}/${key}.json`;
     this.mkDirpath(path.dirname(fileName));
 
     writeFileSync(fileName, JSON.stringify(record));
   }
 
   hasRecord(key: string) {
-    return existsSync(`${this.getUserLocation()}/${key}.json`);
-  }
-
-  private getUserLocation() {
-    return `${this.location}/${this.prefix}`;
+    return existsSync(`${this.location}/${key}.json`);
   }
 
   private mkDirpath(path: string) {

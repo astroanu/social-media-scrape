@@ -1,5 +1,5 @@
 import { loadCredentials } from "./core/credentials.js";
-import { FileStorage } from "./core/file-storage.js";
+import { FileStorage } from "./core/storage/file-storage.js";
 import { Browser } from "./lib/browser.js";
 import { Profile, Session } from "./lib/instagram/index.js";
 

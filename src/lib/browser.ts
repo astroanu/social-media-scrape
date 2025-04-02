@@ -1,5 +1,5 @@
 import puppeteer, { Page, Browser as Chrome } from "puppeteer";
-import { FileStorage } from "../core/file-storage.js";
+import { FileStorage } from "../core/storage/file-storage.js";
 
 export class Browser {
   public page: Page;

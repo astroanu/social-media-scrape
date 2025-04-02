@@ -16,8 +16,6 @@ export class Session extends Navigator {
     private credentials: Credential,
   ) {
     super();
-
-    this.browser.dataStorage.setPrefix(credentials.username);
   }
 
   public async login() {
@@ -36,11 +34,13 @@ export class Session extends Navigator {
   }
 
   hasPreviousSession() {
-    return this.browser.dataStorage.hasRecord(this.COOKIES_KEY);
+    return this.browser.dataStorage.hasRecord(this.getCookieStorageKey());
   }
 
   async restoreCookies() {
-    const cookies = this.browser.dataStorage.retriveRecord(this.COOKIES_KEY);
+    const cookies = this.browser.dataStorage.retriveRecord(
+      this.getCookieStorageKey(),
+    );
 
     const client = await this.browser.page.createCDPSession();
 
@@ -52,7 +52,7 @@ export class Session extends Navigator {
 
     const cookies = await client.send("Storage.getCookies");
 
-    this.browser.dataStorage.storeRecord(this.COOKIES_KEY, cookies);
+    this.browser.dataStorage.storeRecord(this.getCookieStorageKey(), cookies);
   }
 
   async loginWithCredentials() {
@@ -86,5 +86,9 @@ export class Session extends Navigator {
         }
       },
     );
+  }
+
+  private getCookieStorageKey() {
+    return `${this.credentials.username}/${this.COOKIES_KEY}`;
   }
 }
