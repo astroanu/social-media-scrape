@@ -1,7 +1,7 @@
 {
-  "extends": "@tsconfig/node22/tsconfig.json",
-  "compilerOptions": {
-    "lib": ["es2023"],
-    "strictPropertyInitialization": false
-  }
+    "extends": "@tsconfig/node22/tsconfig.json",
+    "compilerOptions": {
+        "lib": ["es2023"],
+        "strictPropertyInitialization": false
+    }
 }

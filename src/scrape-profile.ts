@@ -1,30 +1,30 @@
-import { loadCredentials } from "./core/credentials.js";
-import { FileStorage } from "./core/storage/file-storage.js";
-import { Browser } from "./lib/browser.js";
-import { Profile, Session } from "./lib/instagram/index.js";
+import { loadCredentials } from './core/credentials.js'
+import { FileStorage } from './core/storage/file-storage.js'
+import { Browser } from './lib/browser.js'
+import { Profile, Session } from './lib/instagram/index.js'
 
-const browser = await new Browser(new FileStorage("./data")).open();
+const browser = await new Browser(new FileStorage('./data')).open()
 
-const credentials = loadCredentials("maple.tiger5025@eagereverest.com");
+const credentials = loadCredentials('maple.tiger5025@eagereverest.com')
 
-if (!credentials) throw Error();
+if (!credentials) throw Error()
 
-const session = new Session(browser, credentials);
+const session = new Session(browser, credentials)
 
-await session.login();
+await session.login()
 
-const profile1 = new Profile(browser, "carlos___esp");
+const profile1 = new Profile(browser, 'carlos___esp')
 
-await profile1.goToProfile();
+await profile1.goToProfile()
 
-await profile1.savePosts();
+await profile1.savePosts()
 
-const profile2 = new Profile(browser, "temp.user");
+const profile2 = new Profile(browser, 'temp.user')
 
-await profile2.goToProfile();
+await profile2.goToProfile()
 
-await profile2.savePosts();
+await profile2.savePosts()
 
-await browser.close(async () => await session.saveAllCookies());
+await browser.close(async () => await session.saveAllCookies())
 
-console.log("done");
+console.log('done')
