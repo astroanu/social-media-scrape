@@ -53,19 +53,19 @@ export class Session extends Navigator {
         this.browser.dataStorage.storeRecord(this.getCookieStorageKey(), cookies)
     }
 
-    async loginWithCredentials() {
+    async loginWithCredentials(inputFocusDelay = 1000) {
         await this.browser.page.waitForSelector(this.USERNAME_SELECTOR)
-        await wait(1000)
+        await wait(inputFocusDelay)
 
         await this.browser.page.focus(this.USERNAME_SELECTOR)
         await this.browser.page.keyboard.type(this.credentials.username)
 
-        await wait(1000)
+        await wait(inputFocusDelay)
 
         await this.browser.page.focus(this.PASSWORD_SELECTOR)
         await this.browser.page.keyboard.type(this.credentials.password)
 
-        await wait(1000)
+        await wait(inputFocusDelay)
 
         await this.browser.page.click(this.SUBMIT_BUTTON_SELECTOR)
 

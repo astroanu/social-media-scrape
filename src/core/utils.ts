@@ -3,3 +3,7 @@ export function wait(time: number) {
         setTimeout(resolve, time)
     })
 }
+
+export function arrayUnique<T>(array: T[], uniqueBy: string) {
+    return [...new Map(array.filter(Boolean).map((item: any) => [item[uniqueBy], item])).values()]
+}

@@ -8,10 +8,12 @@ export interface SocialMediaPost {
     locationName?: string
     locationLink?: string
     postedTime?: string
-    media?: {
-        mediaAlt?: string
-        mediaSrc?: string
-    }[]
+    attachments?: SocialMediaPostAttachment[]
+}
+
+export interface SocialMediaPostAttachment {
+    mediaAlt?: string
+    mediaSrc?: string
 }
 
 export interface Credential {

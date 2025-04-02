@@ -9,7 +9,7 @@ export class Browser {
 
     async open() {
         this.browser = await puppeteer.launch({
-            headless: true,
+            headless: false,
             args: ['--accept-lang=en', '--lang=en'],
         })
 
