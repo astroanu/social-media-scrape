@@ -1,28 +1,28 @@
 import puppeteer, { Page, Browser as Chrome } from "puppeteer";
+import { FileStorage } from "../core/file-storage.js";
 
 export class Browser {
-    public page: Page
-    private browser: Chrome
+  public page: Page;
+  private browser: Chrome;
 
-    async open() {
-        this.browser = await puppeteer.launch({
-            headless: false,
-            args: [
-                '--accept-lang=en',
-                '--lang=en'
-            ]
-        });
+  constructor(public dataStorage: FileStorage) {}
 
-        this.page = await this.browser.newPage()
+  async open() {
+    this.browser = await puppeteer.launch({
+      headless: false,
+      args: ["--accept-lang=en", "--lang=en"],
+    });
 
-        return this
+    this.page = await this.browser.newPage();
+
+    return this;
+  }
+
+  async close(callback: Function, close = true) {
+    await callback();
+
+    if (close) {
+      await this.browser.close();
     }
-
-    async close(callback: Function, close = true) {
-        await callback()
-
-        if (close) {
-            await this.browser.close()
-        }
-    }
+  }
 }

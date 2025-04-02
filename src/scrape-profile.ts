@@ -1,38 +1,30 @@
-import { wait } from "./core/utils.js";
+import { loadCredentials } from "./core/credentials.js";
+import { FileStorage } from "./core/file-storage.js";
 import { Browser } from "./lib/browser.js";
-import { Post, Profile, Session } from "./lib/instagram/index.js";
-import { SocialMediaPost } from "./lib/types.js";
+import { Profile, Session } from "./lib/instagram/index.js";
 
-const browser = await new Browser().open()
+const browser = await new Browser(new FileStorage("./data")).open();
 
-const session = new Session(browser, {
-    username: "maple.tiger5025@eagereverest.com",
-    password: 'ng##S45w^y6T!358RRfW',
-})
+const credentials = loadCredentials("maple.tiger5025@eagereverest.com");
 
-await session.login()
+if (!credentials) throw Error();
 
-const profile1 = new Profile(browser, 'carlos___esp')
+const session = new Session(browser, credentials);
 
-await profile1.viewProfile()
+await session.login();
 
-const posts = await profile1.extractPosts()
+const profile1 = new Profile(browser, "carlos___esp");
 
-for (const p of posts) {
+await profile1.goToProfile();
 
-    const link = (p as any as SocialMediaPost)?.link
+await profile1.savePosts();
 
-    if (!link) {
-        continue
-    }
+const profile2 = new Profile(browser, "temp.user");
 
-    const post = new Post(browser, link)
+await profile2.goToProfile();
 
-    await post.viewPost()
+await profile2.savePosts();
 
-    await wait(3000000)
-}
+await browser.close(async () => await session.saveAllCookies());
 
-await browser.close(async () => await session.saveAllCookies(), false)
-
-console.log('done')
+console.log("done");

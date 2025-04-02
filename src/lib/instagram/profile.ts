@@ -1,83 +1,82 @@
-import { Navigator } from '../../core/navigator.js';
-import { Browser } from '../browser.js';
-import { wait } from '../../core/utils.js';
-import { SocialMediaPost } from '../types.js';
+import { Navigator } from "../../core/navigator.js";
+import { Browser } from "../browser.js";
+import { wait } from "../../core/utils.js";
+import { SocialMediaPost } from "../types.js";
 
 export class Profile extends Navigator {
+  constructor(
+    protected browser: Browser,
+    private username: string,
+  ) {
+    super();
+  }
 
-    constructor(protected browser: Browser, private username: string) {
-        super()
-    }
+  async goToProfile() {
+    await this.browser.page.goto(`${this.INSTA_BASE_URL}/${this.username}`);
 
-    async viewProfile() {
-        await this.browser.page.goto(`${this.INSTA_BASE_URL}/${this.username}`)
+    await wait(3000);
+  }
 
-        await wait(3000)
+  private async extractVisibleRows() {
+    const posts: SocialMediaPost[] = [];
 
-    }
+    for (const row of await this.browser.page.$$(
+      "main > div > div:nth-of-type(2) > div > div",
+    )) {
+      for (const post of await row.$$("div")) {
+        for (const a of await post.$$("a")) {
+          const postData: SocialMediaPost = {};
 
-    private async extractVisibleRows() {
-        const posts: SocialMediaPost[] = [];
+          postData.link = await a.evaluate((x: any) => x.getAttribute("href"));
 
-        for (const row of (await this.browser.page.$$('main > div > div:nth-of-type(2) > div > div'))) {
+          for (const img of await a.$$(
+            "div:nth-of-type(1) > div:nth-of-type(1) img",
+          )) {
+            postData.previewSrc = await img.evaluate((x: any) =>
+              x.getAttribute("src"),
+            );
+            postData.previewAlt = await img.evaluate((x: any) =>
+              x.getAttribute("alt"),
+            );
+          }
 
-            for (const post of (await row.$$('div'))) {
-
-                for (const a of (await post.$$('a'))) {
-
-                    const postData: SocialMediaPost = {};
-
-                    postData.link = await a.evaluate((x: any) => x.getAttribute('href'));
-
-                    for (const img of (await a.$$('div:nth-of-type(1) > div:nth-of-type(1) img'))) {
-                        postData.previewSrc = await img.evaluate((x: any) => x.getAttribute('src'))
-                        postData.previewAlt = await img.evaluate((x: any) => x.getAttribute('alt'))
-                    }
-
-                    posts.push(postData)
-
-                }
-            }
-
+          posts.push(postData);
         }
-
-        return posts
+      }
     }
 
-    async extractPosts() {
-        let posts: SocialMediaPost[] = [];
+    return posts;
+  }
 
-        let previousPosition = 0
+  async savePosts() {
+    let posts: SocialMediaPost[] = [];
 
-        while (previousPosition < await this.getCurrentScrollPosition()) {
+    let previousPosition = 0;
 
-            const extracted = await this.extractVisibleRows()
+    while (previousPosition < (await this.getCurrentScrollPosition())) {
+      const extracted = await this.extractVisibleRows();
 
-            posts = posts.concat(...extracted)
+      posts = posts.concat(...extracted);
 
-            await wait(1000)
-            
-            previousPosition = await this.getCurrentScrollPosition()
+      await wait(1000);
 
-            await this.browser.page.keyboard.press('End')
+      previousPosition = await this.getCurrentScrollPosition();
 
-            await wait(2000)
+      await this.browser.page.keyboard.press("End");
 
-        }
-
-        return [
-            ...new Map(
-                posts
-                    .filter(Boolean)
-                    .map((item) => [item.link, item]),
-            ).values(),
-        ]
+      await wait(2000);
     }
 
-    private async getCurrentScrollPosition() {
-        return await this.browser.page.evaluate(
-            "document.querySelector('main').scrollHeight"
-        ) as number
-    }
+    this.browser.dataStorage.storeRecord(`${this.username}/posts`, [
+      ...new Map(
+        posts.filter(Boolean).map((item) => [item.link, item]),
+      ).values(),
+    ]);
+  }
+
+  private async getCurrentScrollPosition() {
+    return (await this.browser.page.evaluate(
+      "document.querySelector('main').scrollHeight",
+    )) as number;
+  }
 }
-

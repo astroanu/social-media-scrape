@@ -1,5 +1,5 @@
-export function wait(time:number) {
-    return new Promise(function(resolve) { 
-        setTimeout(resolve, time)
-    });
- }
+export function wait(time: number) {
+  return new Promise(function (resolve) {
+    setTimeout(resolve, time);
+  });
+}
