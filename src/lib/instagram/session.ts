@@ -1,8 +1,8 @@
 import { ElementHandle } from 'puppeteer'
-import { wait } from '../core/utils.js'
-import { Navigator } from '../core/navigator.js'
+import { wait } from '../../core/utils.js'
+import { Navigator } from '../../core/navigator.js'
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
-import { Browser } from './browser.js'
+import { Browser } from '../browser.js'
 
 export class Session extends Navigator {
 

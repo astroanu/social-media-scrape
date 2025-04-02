@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "start": "npx tsx src/scrape.ts"
+    "scrape:profile": "npx tsx src/scrape-profile.ts",
+    "scrape:posts": "npx tsx src/scrape-posts.ts"
   },
   "type": "module",
   "author": "",

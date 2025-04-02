@@ -1,7 +1,7 @@
-import { Navigator } from '../core/navigator.js';
-import { Browser } from './browser.js';
-import { wait } from '../core/utils.js';
-import { IntaPost } from './types.js';
+import { Navigator } from '../../core/navigator.js';
+import { Browser } from '../browser.js';
+import { wait } from '../../core/utils.js';
+import { SocialMediaPost } from '../types.js';
 
 export class Profile extends Navigator {
 
@@ -17,7 +17,7 @@ export class Profile extends Navigator {
     }
 
     private async extractVisibleRows() {
-        const posts: IntaPost[] = [];
+        const posts: SocialMediaPost[] = [];
 
         for (const row of (await this.browser.page.$$('main > div > div:nth-of-type(2) > div > div'))) {
 
@@ -25,7 +25,7 @@ export class Profile extends Navigator {
 
                 for (const a of (await post.$$('a'))) {
 
-                    const postData: IntaPost = {};
+                    const postData: SocialMediaPost = {};
 
                     postData.link = await a.evaluate((x: any) => x.getAttribute('href'));
 
@@ -45,7 +45,7 @@ export class Profile extends Navigator {
     }
 
     async extractPosts() {
-        let posts: IntaPost[] = [];
+        let posts: SocialMediaPost[] = [];
 
         let previousPosition = 0
 

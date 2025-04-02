@@ -1,5 +1,5 @@
-import { Navigator } from "../core/navigator.js";
-import { Browser } from "./browser.js";
+import { Navigator } from "../../core/navigator.js";
+import { Browser } from "../browser.js";
 
 export class Post extends Navigator {
 

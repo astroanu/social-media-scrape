@@ -1,9 +1,7 @@
 import { wait } from "./core/utils.js";
 import { Browser } from "./lib/browser.js";
-import { Post } from "./lib/post.js";
-import { Profile } from "./lib/profile.js";
-import { Session } from "./lib/session.js";
-import { IntaPost } from "./lib/types.js";
+import { Post, Profile, Session } from "./lib/instagram/index.js";
+import { SocialMediaPost } from "./lib/types.js";
 
 const browser = await new Browser().open()
 
@@ -22,7 +20,7 @@ const posts = await profile1.extractPosts()
 
 for (const p of posts) {
 
-    const link = (p as any as IntaPost)?.link
+    const link = (p as any as SocialMediaPost)?.link
 
     if (!link) {
         continue

@@ -1,4 +1,4 @@
-export interface IntaPost {
+export interface SocialMediaPost {
     link?: string
     previewAlt?: string,
     previewSrc?: string
