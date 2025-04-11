@@ -20,3 +20,13 @@ export interface Credential {
     username: string
     password: string
 }
+
+export enum CONNECTION_MODE {
+    FOLLOW = 'follow',
+    UNFOLLOW = 'unfollow',
+}
+
+export enum ROW_SELECTORS {
+    PROFILE_ROWS = 'main > div > div:nth-of-type(2) > div > div',
+    SAVED_POSTS_ROW = 'article > div > div',
+}

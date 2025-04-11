@@ -1,7 +1,7 @@
 import { Navigator } from '../../core/navigator.js'
 import { Browser } from '../browser.js'
 import { arrayUnique, wait } from '../../core/utils.js'
-import { SocialMediaPost } from '../types.js'
+import { ROW_SELECTORS, SocialMediaPost } from '../types.js'
 
 export class Profile extends Navigator {
     constructor(
@@ -21,12 +21,12 @@ export class Profile extends Navigator {
         await wait(config.waitDelay)
     }
 
-    private async extractVisibleRows() {
+    private async extractVisibleRows(selector: ROW_SELECTORS) {
         const posts: SocialMediaPost[] = []
 
-        for (const row of await this.browser.page.$$(
-            'main > div > div:nth-of-type(2) > div > div'
-        )) {
+        await this.browser.page.waitForSelector(selector)
+
+        for (const row of await this.browser.page.$$(selector)) {
             for (const post of await row.$$('div')) {
                 for (const a of await post.$$('a')) {
                     const postData: SocialMediaPost = {}
@@ -46,11 +46,11 @@ export class Profile extends Navigator {
         return posts
     }
 
-    async savePosts(
+    async retrivePosts(
         config: {
             scrollDelay: number
         } = {
-            scrollDelay: 2000,
+            scrollDelay: 3000,
         }
     ) {
         let posts: SocialMediaPost[] = []
@@ -58,7 +58,7 @@ export class Profile extends Navigator {
         let previousPosition = 0
 
         while (previousPosition < (await this.getCurrentScrollPosition())) {
-            const extracted = await this.extractVisibleRows()
+            const extracted = await this.extractVisibleRows(ROW_SELECTORS.PROFILE_ROWS)
 
             posts = posts.concat(...extracted)
 
@@ -76,5 +76,85 @@ export class Profile extends Navigator {
         return (await this.browser.page.evaluate(
             "document.querySelector('main').scrollHeight"
         )) as number
+    }
+
+    async retriveSavedPosts(
+        config: {
+            scrollDelay: number
+        } = {
+            scrollDelay: 3000,
+        }
+    ) {
+        await this.browser.page.goto(`${this.INSTA_BASE_URL}/${this.username}/saved/all-posts/`)
+
+        let posts: SocialMediaPost[] = []
+
+        let previousPosition = 0
+
+        while (previousPosition < (await this.getCurrentScrollPosition())) {
+            const extracted = await this.extractVisibleRows(ROW_SELECTORS.SAVED_POSTS_ROW)
+
+            posts = posts.concat(...extracted)
+
+            previousPosition = await this.getCurrentScrollPosition()
+
+            await this.browser.page.keyboard.press('End')
+
+            await wait(config.scrollDelay)
+        }
+
+        this.browser.dataStorage.storeRecord(
+            `${this.username}/saved-posts`,
+            arrayUnique(posts, 'link')
+        )
+    }
+
+    async follow(
+        config: {
+            waitDelay: number
+        } = {
+            waitDelay: 5000,
+        }
+    ) {
+        for (const button of await this.browser.page.$$(
+            'main header > section:nth-of-type(2) div > button'
+        )) {
+            const text: string = await button.evaluate((x: any) => x.textContent)
+
+            if (text.toLowerCase() == 'follow') {
+                await button.click()
+                await wait(config.waitDelay)
+            }
+        }
+    }
+
+    async unfollow(
+        config: {
+            waitDelay: number
+        } = {
+            waitDelay: 5000,
+        }
+    ) {
+        for (const button of await this.browser.page.$$(
+            'main header > section:nth-of-type(2) div > button div'
+        )) {
+            const text: string = await button.evaluate((x: any) => x.textContent)
+
+            if (text.toLowerCase() == 'following') {
+                await button.click()
+
+                await wait(config.waitDelay)
+
+                for (const button of await this.browser.page.$$('div > div > div > span > span')) {
+                    const text: string = await button.evaluate((x: any) => x.textContent)
+
+                    if (text.toLowerCase() == 'unfollow') {
+                        await button.click()
+
+                        await wait(config.waitDelay)
+                    }
+                }
+            }
+        }
     }
 }

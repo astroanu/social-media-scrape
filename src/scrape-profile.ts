@@ -7,7 +7,7 @@ const browser = await new Browser(new FileStorage('./data')).open()
 
 const credentials = loadCredentials('maple.tiger5025@eagereverest.com')
 
-if (!credentials) throw Error()
+if (!credentials) throw Error('Cannot find credentials')
 
 const session = new Session(browser, credentials)
 
@@ -17,13 +17,13 @@ const profile1 = new Profile(browser, 'carlos___esp')
 
 await profile1.goToProfile()
 
-await profile1.savePosts()
+await profile1.retrivePosts()
 
 const profile2 = new Profile(browser, 'temp.user')
 
 await profile2.goToProfile()
 
-await profile2.savePosts()
+await profile2.retrivePosts()
 
 await browser.close(async () => await session.saveAllCookies())
 

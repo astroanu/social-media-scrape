@@ -9,7 +9,7 @@ const browser = await new Browser(new FileStorage('./data')).open()
 
 const credentials = loadCredentials('maple.tiger5025@eagereverest.com')
 
-if (!credentials) throw Error()
+if (!credentials) throw Error('Cannot find credentials')
 
 const session = new Session(browser, credentials)
 

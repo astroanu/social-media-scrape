@@ -5,6 +5,9 @@
     "scripts": {
         "scrape:profile": "npx tsx src/scrape-profile.ts",
         "scrape:posts": "npx tsx src/scrape-posts.ts",
+        "scrape:saved": "npx tsx src/scrape-saved.ts",
+        "conn:follow": "npx tsx src/connetions.ts --mode follow",
+        "conn:unfollow": "npx tsx src/connetions.ts --mode unfollow",
         "format": "npx prettier --write \"./**/*.{ts,json}\""
     },
     "type": "module",
