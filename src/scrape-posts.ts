@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 
 const browser = await new Browser(new FileStorage('./data')).open()
 
-const credentials = loadCredentials('maple.tiger5025@eagereverest.com')
+const credentials = loadCredentials('sothirstyyoo')
 
 if (!credentials) throw Error('Cannot find credentials')
 
@@ -15,10 +15,10 @@ const session = new Session(browser, credentials)
 
 await session.login()
 
-const username = 'temp.user'
+const username = 'sothirstyyoo'
 
 const posts = JSON.parse(
-    readFileSync(`./data/${username}/posts.json`).toString()
+    readFileSync(`./data/${username}/saved-posts.json`).toString()
 ) as SocialMediaPost[]
 
 const extracted = []
@@ -27,7 +27,7 @@ for (const p of posts) {
     const link = (p as any as SocialMediaPost)?.link
 
     if (link) {
-        const post = new Post(browser, link)
+        const post = new Post(browser, username, link)
 
         await post.viewPost()
 

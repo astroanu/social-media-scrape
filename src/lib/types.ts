@@ -27,6 +27,6 @@ export enum CONNECTION_MODE {
 }
 
 export enum ROW_SELECTORS {
-    PROFILE_ROWS = 'main > div > div:nth-of-type(2) > div > div',
+    PROFILE_ROWS = 'main > div > div> div:nth-of-type(2) > div > div',
     SAVED_POSTS_ROW = 'article > div > div',
 }

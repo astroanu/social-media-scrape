@@ -17,6 +17,7 @@ const profile1 = new Profile(browser, credentials.username)
 
 await profile1.retriveSavedPosts({
     scrollDelay: 5000,
+    maxPosts: 10,
 })
 
 await browser.close(async () => await session.saveAllCookies(), false)

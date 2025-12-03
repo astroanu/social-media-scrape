@@ -11,7 +11,7 @@ if (!mode) throw Error('mode must be passed as cli arg')
 
 const browser = await new Browser(new FileStorage('./data')).open()
 
-const credentials = loadCredentials('maple.tiger5025@eagereverest.com')
+const credentials = loadCredentials('masterji28891')
 
 if (!credentials) throw Error('Cannot find credentials')
 

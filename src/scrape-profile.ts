@@ -5,7 +5,7 @@ import { Profile, Session } from './lib/instagram/index.js'
 
 const browser = await new Browser(new FileStorage('./data')).open()
 
-const credentials = loadCredentials('maple.tiger5025@eagereverest.com')
+const credentials = loadCredentials('masterji28891')
 
 if (!credentials) throw Error('Cannot find credentials')
 

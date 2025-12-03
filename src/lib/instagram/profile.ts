@@ -81,11 +81,13 @@ export class Profile extends Navigator {
     async retriveSavedPosts(
         config: {
             scrollDelay: number
+            maxPosts?: number
         } = {
             scrollDelay: 3000,
         }
     ) {
         await this.browser.page.goto(`${this.INSTA_BASE_URL}/${this.username}/saved/all-posts/`)
+        await wait(config.scrollDelay)
 
         let posts: SocialMediaPost[] = []
 
@@ -101,6 +103,10 @@ export class Profile extends Navigator {
             await this.browser.page.keyboard.press('End')
 
             await wait(config.scrollDelay)
+
+            if (config.maxPosts && posts.length > config.maxPosts) {
+                break
+            }
         }
 
         this.browser.dataStorage.storeRecord(
