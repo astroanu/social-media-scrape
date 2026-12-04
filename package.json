@@ -8,7 +8,8 @@
         "scrape:saved": "npx tsx src/scrape-saved.ts",
         "conn:follow": "npx tsx src/connetions.ts --mode follow",
         "conn:unfollow": "npx tsx src/connetions.ts --mode unfollow",
-        "format": "npx prettier --write \"./**/*.{ts,json}\""
+        "format": "npx prettier --write \"./**/*.{ts,json}\"",
+        "test": "node --import tsx --test test/*.test.ts"
     },
     "type": "module",
     "author": "",

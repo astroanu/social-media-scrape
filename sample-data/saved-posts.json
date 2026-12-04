@@ -1,0 +1,12 @@
+[
+    {
+        "link": "https://www.instagram.com/p/EXAMPLE1/",
+        "previewAlt": "Photo by example_user. May be an image of a beach.",
+        "previewSrc": "https://example.com/preview1.jpg"
+    },
+    {
+        "link": "https://www.instagram.com/p/EXAMPLE2/",
+        "previewAlt": "Photo by another_user. May be an image of food.",
+        "previewSrc": "https://example.com/preview2.jpg"
+    }
+]
